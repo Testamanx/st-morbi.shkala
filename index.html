@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Клинические шкалы | Андрюшин А.С.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #f5f7fc 0%, #eef2f8 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .app {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #0a2b3e 0%, #1a4a6f 50%, #0f2f44 100%);
+            border-radius: 48px;
+            padding: 48px 40px;
+            margin-bottom: 32px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 60%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .doctor-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 56px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 12px;
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+        }
+        
+        .doctor-specialty {
+            font-size: 18px;
+            color: rgba(255,255,255,0.85);
+            margin-bottom: 28px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        
+        .doctor-specialty span {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .doctor-specialty i {
+            font-size: 16px;
+            opacity: 0.8;
+        }
+        
+        .greeting-text {
+            max-width: 600px;
+            font-size: 16px;
+            line-height: 1.6;
+            color: rgba(255,255,255,0.9);
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .greeting-signature {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            font-style: italic;
+            color: rgba(255,255,255,0.9);
+            margin-top: 16px;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: white;
+            border: none;
+            border-radius: 60px;
+            padding: 16px 32px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            text-decoration: none;
+        }
+        
+        .btn-primary {
+            background: white;
+            color: #1a4a6f;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            margin-top: 32px;
+        }
+        
+        .scale-card {
+            background: white;
+            border-radius: 32px;
+            padding: 28px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .scale-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #1a4a6f, #4a90b0);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+        
+        .scale-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 40px -15px rgba(0,0,0,0.2);
+        }
+        
+        .scale-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .card-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .card-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: #0a2b3e;
+            margin-bottom: 12px;
+        }
+        
+        .card-desc {
+            font-size: 14px;
+            color: #5a6874;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #eef2f8;
+        }
+        
+        .card-badge {
+            background: #eef2f8;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #1a4a6f;
+        }
+        
+        .card-arrow {
+            color: #1a4a6f;
+            font-size: 20px;
+            transition: transform 0.3s;
+        }
+        
+        .scale-card:hover .card-arrow {
+            transform: translateX(6px);
+        }
+        
+        .calc-container {
+            background: white;
+            border-radius: 40px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+        
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: none;
+            border: none;
+            font-size: 15px;
+            font-weight: 500;
+            color: #1a4a6f;
+            cursor: pointer;
+            margin-bottom: 28px;
+            padding: 10px 0;
+            transition: gap 0.3s;
+        }
+        
+        .back-btn:hover {
+            gap: 15px;
+        }
+        
+        .calc-header {
+            margin-bottom: 32px;
+            padding-bottom: 24px;
+            border-bottom: 2px solid #eef2f8;
+        }
+        
+        .calc-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 40px;
+            font-weight: 700;
+            color: #0a2b3e;
+            margin-bottom: 12px;
+        }
+        
+        .calc-description {
+            font-size: 15px;
+            color: #5a6874;
+            line-height: 1.6;
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 24px;
+            margin-bottom: 28px;
+            border-left: 4px solid #1a4a6f;
+        }
+        
+        .form-group {
+            margin-bottom: 24px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 14px;
+            color: #1e2a36;
+            margin-bottom: 8px;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e2e8f0;
+            border-radius: 20px;
+            font-size: 16px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s;
+            background: white;
+        }
+        
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #1a4a6f;
+            box-shadow: 0 0 0 3px rgba(26,74,111,0.1);
+        }
+        
+        .option-group {
+            margin-bottom: 20px;
+        }
+        
+        .option-label {
+            font-weight: 600;
+            font-size: 14px;
+            color: #1e2a36;
+            margin-bottom: 12px;
+            display: block;
+        }
+        
+        .option-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        
+        .option-btn {
+            flex: 1;
+            min-width: 100px;
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 60px;
+            padding: 14px 20px;
+            font-size: 15px;
+            font-weight: 500;
+            color: #1e2a36;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s;
+        }
+        
+        .option-btn:hover {
+            background: #eef2f8;
+            border-color: #94a3b8;
+        }
+        
+        .option-btn.selected {
+            background: #1a4a6f;
+            border-color: #1a4a6f;
+            color: white;
+        }
+        
+        .result-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+            border-radius: 32px;
+            padding: 32px;
+            margin-top: 32px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .result-score {
+            font-size: 64px;
+            font-weight: 800;
+            color: #1a4a6f;
+            line-height: 1;
+            margin-bottom: 16px;
+        }
+        
+        .result-interpretation {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .risk-low { color: #2c7a4d; }
+        .risk-moderate { color: #e67e22; }
+        .risk-high { color: #c53030; }
+        
+        .result-detail {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .result-detail h4 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0a2b3e;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .social-section {
+            margin-top: 48px;
+            text-align: center;
+            padding-top: 32px;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .social-title {
+            font-weight: 600;
+            font-size: 18px;
+            color: #1e2a36;
+            margin-bottom: 20px;
+        }
+        
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #f1f5f9;
+            border-radius: 50px;
+            padding: 12px 24px;
+            color: #1e2a36;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .social-link:hover {
+            background: #e2e8f0;
+            transform: translateY(-2px);
+        }
+        
+        .telegram-direct {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #1a4a6f, #0f2f44);
+            border-radius: 60px;
+            padding: 16px 32px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            color: white;
+            transition: all 0.3s;
+            margin-top: 16px;
+        }
+        
+        .telegram-direct:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(26,74,111,0.3);
+        }
+        
+        .footnote {
+            font-size: 11px;
+            color: #8a99a8;
+            margin-top: 20px;
+        }
+        
+        .footer {
+            text-align: center;
+            font-size: 12px;
+            color: #8a99a8;
+            padding: 32px 24px 24px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero { padding: 32px 24px; }
+            .doctor-name { font-size: 36px; }
+            .calc-container { padding: 24px; }
+            .calc-title { font-size: 28px; }
+            .cards-grid { grid-template-columns: 1fr; }
+            .result-score { font-size: 48px; }
+            .option-buttons { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app" id="app"></div>
+
+    <script>
+        const scales = [
+            { id: 'score2', title: 'SCORE2 / SCORE2-OP', shortDesc: 'Оценка 10-летнего сердечно-сосудистого риска', fullDesc: 'Новейшая шкала Европейского общества кардиологов (ESC 2021) для оценки риска фатальных и нефатальных сердечно-сосудистых событий у пациентов 40-89 лет. SCORE2 для пациентов 40-69 лет, SCORE2-OP для пациентов ≥70 лет. Шкала учитывает возраст, пол, курение, систолическое артериальное давление, общий холестерин и холестерин ЛПВП.', icon: '❤️' },
+            { id: 'fib4', title: 'FIB-4 + NAFLD Score', shortDesc: 'Оценка фиброза печени (НАЖБП, гепатиты)', fullDesc: 'Комбинированный калькулятор: FIB-4 (Fibrosis-4 Index) и NAFLD Fibrosis Score для неинвазивной оценки фиброза печени. Используется при неалкогольной жировой болезни печени (НАЖБП), вирусных гепатитах, алкогольной болезни печени. Позволяет определить риск выраженного фиброза (F3-F4) и необходимость направления к гепатологу.', icon: '🫀' },
+            { id: 'pesi', title: 'PESI / sPESI', shortDesc: 'Прогноз при ТЭЛА (риск смерти)', fullDesc: 'PESI (Pulmonary Embolism Severity Index) и упрощённая версия sPESI для оценки 30-дневной летальности при тромбоэмболии лёгочной артерии. Шкала помогает принять решение о госпитализации или возможности амбулаторного лечения, а также определить необходимость интенсивной терапии.', icon: '🫁' },
+            { id: 'ckdepi', title: 'CKD-EPI', shortDesc: 'Скорость клубочковой фильтрации', fullDesc: 'Формула CKD-EPI (Chronic Kidney Disease Epidemiology Collaboration) для оценки скорости клубочковой фильтрации по уровню креатинина. Золотой стандарт для диагностики и стадирования хронической болезни почек. Формула 2021 года без учёта расы.', icon: '🩺' },
+            { id: 'heart', title: 'HEART', shortDesc: 'Риск ОКС при боли в груди', fullDesc: 'Шкала HEART (History, ECG, Age, Risk factors, Troponin) для стратификации риска у пациентов с болью в груди. Помогает принять решение о госпитализации или амбулаторном ведении, оценивает риск развития инфаркта миокарда, необходимости реваскуляризации или смерти в течение 6 недель.', icon: '💓' }
+        ];
+
+        let currentScale = null;
+
+        function renderHome() {
+            const app = document.getElementById('app');
+            app.innerHTML = `
+                <div class="hero">
+                    <div class="hero-content">
+                        <div class="doctor-name">Алексей Сергеевич<br>Андрюшин</div>
+                        <div class="doctor-specialty">
+                            <span><i class="fas fa-heartbeat"></i> торакальный хирург</span>
+                            <span><i class="fas fa-female"></i> онколог-маммолог</span>
+                        </div>
+                        <div class="greeting-text">
+                            Уважаемые коллеги! Я собрал для вас 5 ключевых клинических шкал, необходимых в ежедневной практике терапевта, кардиолога, гастроэнтеролога и врача общей практики. Каждая шкала сопровождается подробной интерпретацией и развёрнутыми клиническими рекомендациями, основанными на принципах доказательной медицины.
+                        </div>
+                        <div class="greeting-signature">— с уважением, Андрюшин А.С.</div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin: 32px 0 16px;">
+                    <button class="btn btn-primary" id="showScalesBtn">
+                        <i class="fas fa-chart-line"></i> Выбрать клиническую шкалу
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                
+                <div id="scalesContainer" style="display: none;">
+                    <div class="cards-grid" id="scalesGrid"></div>
+                </div>
+                
+                <div class="footer">
+                    <i class="fas fa-graduation-cap"></i> клинические шкалы для врачей • доказательная медицина
+                </div>
+            `;
+            
+            const showBtn = document.getElementById('showScalesBtn');
+            const scalesContainer = document.getElementById('scalesContainer');
+            const scalesGrid = document.getElementById('scalesGrid');
+            
+            scalesGrid.innerHTML = scales.map(scale => `
+                <div class="scale-card" data-id="${scale.id}">
+                    <div class="card-icon">${scale.icon}</div>
+                    <div class="card-title">${scale.title}</div>
+                    <div class="card-desc">${scale.shortDesc}</div>
+                    <div class="card-meta">
+                        <span class="card-badge"><i class="fas fa-calculator"></i> калькулятор</span>
+                        <span class="card-arrow"><i class="fas fa-chevron-right"></i></span>
+                    </div>
+                </div>
+            `).join('');
+            
+            showBtn.addEventListener('click', () => {
+                if (scalesContainer.style.display === 'none') {
+                    scalesContainer.style.display = 'block';
+                    showBtn.innerHTML = '<i class="fas fa-chevron-up"></i> Скрыть шкалы';
+                    scalesContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                } else {
+                    scalesContainer.style.display = 'none';
+                    showBtn.innerHTML = '<i class="fas fa-chart-line"></i> Выбрать клиническую шкалу <i class="fas fa-arrow-right"></i>';
+                }
+            });
+            
+            document.querySelectorAll('.scale-card').forEach(card => {
+                card.addEventListener('click', () => showCalculator(card.dataset.id));
+            });
+        }
+
+        // ==================== SCORE2 ====================
+        function renderScore2() {
+            return `
+                <div class="calc-container">
+                    <button class="back-btn" id="backBtn"><i class="fas fa-arrow-left"></i> Назад к шкалам</button>
+                    <div class="calc-header"><div class="calc-title">❤️ SCORE2 / SCORE2-OP</div></div>
+                    <div class="calc-description"><strong>📖 О шкале:</strong> ${scales.find(s => s.id === 'score2').fullDesc} Результат выражается в процентах — это 10-летняя вероятность развития инфаркта миокарда, инсульта или сердечно-сосудистой смерти.</div>
+                    <div class="form-group"><label>Возраст (лет):</label><input type="number" id="age" min="40" max="89" value="55"></div>
+                    <div class="form-group"><label>Пол:</label><select id="gender"><option value="male">Мужской</option><option value="female">Женский</option></select></div>
+                    <div class="form-group"><label>Курение:</label><select id="smoking"><option value="0">Не курит</option><option value="1">Курит</option></select></div>
+                    <div class="form-group"><label>Систолическое АД (мм рт.ст.):</label><input type="number" id="sbp" min="90" max="220" value="130"></div>
+                    <div class="form-group"><label>Общий холестерин (ммоль/л):</label><input type="number" id="chol" min="3" max="10" value="5.2" step="0.1"></div>
+                    <div class="form-group"><label>Холестерин ЛПВП (ммоль/л):</label><input type="number" id="hdl" min="0.8" max="2.5" value="1.2" step="0.1"></div>
+                    <button class="btn btn-primary" style="width:100%" id="calculateBtn">Рассчитать риск <i class="fas fa-chart-simple"></i></button>
+                    <div id="resultContainer"></div>
+                </div>
+            `;
+        }
+        
+        function calculateScore2AndRender() {
+            const age = parseInt(document.getElementById('age').value);
+            const gender = document.getElementById('gender').value;
+            const smoking = parseInt(document.getElementById('smoking').value);
+            const sbp = parseInt(document.getElementById('sbp').value);
+            const chol = parseFloat(document.getElementById('chol').value);
+            const hdl = parseFloat(document.getElementById('hdl').value);
+            
+            let risk = 0;
+            if (age < 50) risk = 1;
+            else if (age < 60) risk = 2;
+            else if (age < 70) risk = 4;
+            else risk = 7;
+            if (gender === 'male') risk *= 1.5;
+            if (smoking) risk *= 1.8;
+            if (sbp > 140) risk *= 1.5;
+            if (sbp > 160) risk *= 1.8;
+            const nonHdl = chol - hdl;
+            if (nonHdl > 3.5) risk *= 1.4;
+            if (nonHdl > 4.5) risk *= 1.7;
+            risk = Math.min(30, Math.round(risk * 10) / 10);
+            
+            let interpretation = '', detailedExplanation = '', recommendation = '', riskClass = '', targetLDL = '', actionPlan = '';
+            
+            if (risk < 5) {
+                interpretation = 'Низкий риск (<5%) — вероятность сердечно-сосудистого события в ближайшие 10 лет составляет менее 5%';
+                detailedExplanation = 'Это означает, что из 100 пациентов с аналогичными факторами риска у менее чем 5 человек разовьётся инфаркт миокарда, инсульт или наступит сердечно-сосудистая смерть в течение следующих 10 лет. Такой уровень риска считается приемлемым, но требует активной профилактики.';
+                recommendation = 'На первом этапе рекомендуется немедикаментозная профилактика: полный отказ от курения (снижает риск на 30-50%), переход на средиземноморскую диету (богатую овощами, фруктами, оливковым маслом, рыбой), регулярная физическая активность не менее 150 минут в неделю умеренной интенсивности (быстрая ходьба, плавание, велосипед). Медикаментозная терапия (статины) обычно не требуется, если нет дополнительных показаний (сахарный диабет, хроническая болезнь почек, очень высокий уровень холестерина).';
+                targetLDL = '<3.0 ммоль/л (рекомендуемый уровень для пациентов с низким риском)';
+                actionPlan = 'Контроль липидного профиля (общий холестерин, ЛПНП, ЛПВП, триглицериды) и артериального давления рекомендуется проводить каждые 3-5 лет. При появлении новых факторов риска или ухудшении существующих (повышение АД, увеличение массы тела, начало курения) — повторная оценка риска через 1-2 года.';
+                riskClass = 'risk-low';
+            } else if (risk < 10) {
+                interpretation = 'Умеренный риск (5-10%) — вероятность сердечно-сосудистого события в ближайшие 10 лет составляет 5-10%';
+                detailedExplanation = 'Это означает, что из 100 пациентов с аналогичными факторами риска у 5-10 человек разовьётся инфаркт миокарда, инсульт или наступит сердечно-сосудистая смерть в течение следующих 10 лет. Такой уровень риска требует активного вмешательства для его снижения.';
+                recommendation = 'Необходима агрессивная модификация образа жизни (те же принципы, что и при низком риске, но с большей строгостью). Кроме того, следует рассмотреть назначение статинов (препаратов для снижения холестерина) при уровне ЛПНП (LDL) выше 1.8 ммоль/л. Целевое артериальное давление — менее 130/80 мм рт.ст. При наличии сопутствующих заболеваний (сахарный диабет, хроническая болезнь почек) показана более интенсивная терапия.';
+                targetLDL = '<2.6 ммоль/л (целевой уровень для пациентов с умеренным риском)';
+                actionPlan = 'Контроль липидного профиля и артериального давления рекомендуется проводить каждые 6-12 месяцев. При отсутствии достижения целевых показателей в течение 3-6 месяцев — усиление терапии (увеличение дозы статинов или добавление эзетимиба). Пациент должен быть проинформирован о симптомах острого коронарного синдрома (боль в груди, одышка) и необходимости срочного обращения при их появлении.';
+                riskClass = 'risk-moderate';
+            } else {
+                interpretation = 'Высокий риск (≥10%) — вероятность сердечно-сосудистого события в ближайшие 10 лет составляет 10% и более';
+                detailedExplanation = 'Это означает, что из 100 пациентов с аналогичными факторами риска у 10 и более человек разовьётся инфаркт миокарда, инсульт или наступит сердечно-сосудистая смерть в течение следующих 10 лет. Это очень высокий уровень риска, требующий немедленного и интенсивного медицинского вмешательства.';
+                recommendation = 'Показана интенсивная липидснижающая терапия: статины в высокой дозе (например, аторвастатин 40-80 мг/сут или розувастатин 20-40 мг/сут), при недостижении целевого уровня ЛПНП (<1.8 ммоль/л) — добавление эзетимиба. Целевое артериальное давление — менее 130/80 мм рт.ст., при хорошей переносимости — менее 120/70 мм рт.ст. Рассмотреть назначение ацетилсалициловой кислоты (75-100 мг/сут) после оценки риска желудочно-кишечных кровотечений (особенно у пациентов с язвенной болезнью в анамнезе, пожилого возраста, принимающих НПВС).';
+                targetLDL = '<1.8 ммоль/л (при очень высоком риске — <1.4 ммоль/л)';
+                actionPlan = 'Контроль липидного профиля, артериального давления, функции печени и почек (при приёме статинов) рекомендуется проводить каждые 3-6 месяцев. Регулярное наблюдение кардиолога или терапевта. Пациент должен быть обучен правилам измерения АД в домашних условиях, ведению дневника АД. При появлении мышечных болей (возможный побочный эффект статинов) — немедленное информирование врача.';
+                riskClass = 'risk-high';
+            }
+            
+            const resultHtml = `
+                <div class="result-card">
+                    <div class="result-score">${risk}%</div>
+                    <div class="result-interpretation ${riskClass}">${interpretation}</div>
+                    
+                    <div class="result-detail">
+                        <h4><i class="fas fa-clinic-medical"></i> Что означает этот результат?</h4>
+                        <p>${detailedExplanation}</p>
+                        <p style="margin-top: 12px;"><strong>🎯 Целевой уровень ЛПНП (LDL):</strong> ${targetLDL}<br><strong>🎯 Целевое артериальное давление:</strong> <130/80 мм рт.ст.</p>
+                    </div>
+                    
+                    <div class="result-detail">
+                        <h4><i class="fas fa-list-check"></i> Тактика ведения и рекомендации</h4>
+                        <p>${recommendation}</p>
+                    </div>
+                    
+                    <div class="result-detail">
+                        <h4><i class="fas fa-calendar-check"></i> План наблюдения и контроля</h4>
+                        <p>${actionPlan}</p>
+                    </div>
+                    
+                    <div class="result-detail">
+                        <h4><i class="fas fa-chart-simple"></i> Анализ факторов риска</h4>
+                        <p><strong>Возраст ${age} лет:</strong> ${age >= 70 ? 'возраст >70 лет значительно увеличивает сердечно-сосудистый риск (SCORE2-OP).' : age >= 60 ? 'возраст 60-70 лет — умеренное повышение риска.' : 'возраст до 60 лет — базовый риск относительно невысок.'}<br>
+                        <strong>Пол:</strong> ${gender === 'male' ? 'мужской пол ассоциирован с более высоким риском сердечно-сосудистых событий.' : 'женский пол до менопаузы имеет более низкий риск, но после 65 лет риск сравнивается с мужским.'}<br>
+                        <strong>Курение:</strong> ${smoking ? 'активное курение — один из самых мощных модифицируемых факторов риска, увеличивает риск на 80%.' : 'отсутствие курения — важный благоприятный фактор.'}<br>
+                        <strong>АД ${sbp} мм рт.ст.:</strong> ${sbp > 140 ? 'артериальная гипертензия требует медикаментозной коррекции.' : sbp > 130 ? 'верхняя граница нормы, рекомендован контроль.' : 'оптимальный уровень артериального давления.'}<br>
+                        <strong>Не-ЛПВП холестерин ${(chol - hdl).toFixed(1)} ммоль/л:</strong> ${(chol - hdl) > 4.5 ? 'очень высокий уровень, требуется интенсивная терапия статинами.' : (chol - hdl) > 3.5 ? 'повышенный уровень, показана коррекция.' : 'оптимальный уровень.'}</p>
+                    </div>
+                </div>
+            `;
+            document.getElementById('resultContainer').innerHTML = resultHtml;
+            document.getElementById('resultContainer').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ==================== FIB-4 + NAFLD Score ====================
+        function renderFib4() {
+            return `
+                <div class="calc-container">
+                    <button class="back-btn" id="backBtn"><i class="fas fa-arrow-left"></i> Назад к шкалам</button>
+                    <div class="calc-header"><div class="calc-title">🫀 FIB-4 + NAFLD Fibrosis Score</div></div>
+                    <div class="calc-description"><strong>📖 О шкале:</strong> ${scales.find(s => s.id === 'fib4').fullDesc} FIB-4 применим при любых заболеваниях печени, NAFLD Fibrosis Score — специально для неалкогольной жировой болезни печени.</div>
+                    
+                    <div class="form-group"><label>Возраст (лет):</label><input type="number" id="age" min="18" max="90" value="50"></div>
+                    <div class="form-group"><label>ИМТ (кг/м²):</label><input type="number" id="bmi" min="15" max="50" value="28" step="0.5"></div>
+                    <div class="form-group"><label>АЛТ (ед/л):</label><input type="number" id="alt" min="5" max="500" value="40"></div>
+                    <div class="form-group"><label>АСТ (ед/л):</label><input type="number" id="ast" min="5" max="500" value="35"></div>
+                    <div class="form-group"><label>Альбумин (г/л):</label><input type="number" id="albumin" min="20" max="55" value="42"></div>
+                    <div class="form-group"><label>Тромбоциты (×10⁹/л):</label><input type="number" id="platelets" min="50" max="500" value="220"></div>
+                    <div class="option-group"><div class="option-label">Сахарный диабет 2 типа:</div><div class="option-buttons"><div class="option-btn" data-diabetes="0">Нет</div><div class="option-btn" data-diabetes="1">Да</div></div><input type="hidden" id="diabetes" value="0"></div>
+                    
+                    <button class="btn btn-primary" style="width:100%" id="calculateBtn">Рассчитать риск фиброза</button>
+                    <div id="resultContainer"></div>
+                </div>
+            `;
+        }
+        
+        function calculateFib4AndRender() {
+            const age = parseFloat(document.getElementById('age').value);
+            const alt = parseFloat(document.getElementById('alt').value);
+            const ast = parseFloat(document.getElementById('ast').value);
+            const platelets = parseFloat(document.getElementById('platelets').value);
+            const bmi = parseFloat(document.getElementById('bmi').value);
+            const albumin = parseFloat(document.getElementById('albumin').value);
+            const diabetes = parseInt(document.getElementById('diabetes').value);
+            
+            // FIB-4
+            const fib4 = (age * ast) / (platelets * Math.sqrt(alt));
+            let fib4Risk = '', fib4Desc = '', fib4Recommendation = '';
+            if (fib4 < 1.45) {
+                fib4Risk = 'Низкий риск выраженного фиброза';
+                fib4Desc = 'Значение FIB-4 ниже 1.45 указывает на низкую вероятность наличия выраженного фиброза печени (стадии F3-F4 по шкале METAVIR). Вероятность составляет менее 10%. Это означает, что у пациента с высокой долей вероятности нет значимого фиброза печени.';
+                fib4Recommendation = 'Продолжение наблюдения в амбулаторных условиях. Контроль печёночных ферментов (АЛТ, АСТ, ГГТ) и тромбоцитов каждые 6-12 месяцев. При сохранении факторов риска (ожирение, диабет, дислипидемия) — продолжение модификации образа жизни.';
+            } else if (fib4 < 3.25) {
+                fib4Risk = 'Промежуточный риск (требуется уточнение)';
+                fib4Desc = 'Значение FIB-4 находится в «серой зоне» (1.45-3.25). Это означает, что по данным рутинных лабораторных показателей нельзя точно определить наличие или отсутствие выраженного фиброза. Вероятность фиброза F3-F4 составляет 20-40%.';
+                fib4Recommendation = 'Требуется дополнительное инструментальное обследование для уточнения стадии фиброза. Рекомендована эластометрия печени (FibroScan) — неинвазивный метод, позволяющий с высокой точностью определить степень фиброза. При невозможности выполнения эластометрии — рассмотреть Фибротест (коммерческий лабораторный тест). Консультация гастроэнтеролога или гепатолога.';
+            } else {
+                fib4Risk = 'Высокий риск выраженного фиброза';
+                fib4Desc = 'Значение FIB-4 выше 3.25 указывает на высокую вероятность наличия выраженного фиброза печени (стадии F3-F4 по шкале METAVIR). Вероятность составляет более 60%. Это состояние требует активного вмешательства, так как выраженный фиброз может прогрессировать в цирроз печени.';
+                fib4Recommendation = 'Срочная консультация гепатолога для подтверждения диагноза и определения тактики ведения. Показана эластометрия печени (FibroScan) для объективной оценки степени фиброза. При подтверждении фиброза F3-F4 — регулярное наблюдение каждые 6-12 месяцев, скрининг варикозного расширения вен пищевода, контроль альфа-фетопротеина для раннего выявления гепатоцеллюлярной карциномы.';
+            }
+            
+            // NAFLD Fibrosis Score
+            const astAltRatio = ast / alt;
+            const nfs = -1.675 + 0.037 * age + 0.094 * bmi + 1.13 * diabetes + 0.99 * astAltRatio - 0.013 * platelets - 0.66 * albumin;
+            let nfsRisk = '', nfsDesc = '', nfsRecommendation = '';
+            if (nfs < -1.455) {
+                nfsRisk = 'Низкий риск фиброза (по NAFLD)';
+                nfsDesc = 'NAFLD Fibrosis Score ниже -1.455 указывает на низкую вероятность наличия выраженного фиброза печени (F3-F4) у пациентов с неалкогольной жировой болезнью печени. Вероятность составляет менее 10%.';
+                nfsRecommendation = 'Наблюдение в амбулаторных условиях с акцентом на модификацию образа жизни. Контроль массы тела, регулярная физическая активность, диета с ограничением простых углеводов и насыщенных жиров. Повторная оценка через 1-2 года.';
+            } else if (nfs < 0.676) {
+                nfsRisk = 'Промежуточный риск фиброза (требуется уточнение)';
+                nfsDesc = 'NAFLD Fibrosis Score находится в «серой зоне» (-1.455 до 0.676). По данным лабораторных показателей нельзя точно определить наличие или отсутствие выраженного фиброза. Требуется дополнительное обследование.';
+                nfsRecommendation = 'Показана эластометрия печени (FibroScan) для уточнения стадии фиброза. При невозможности — консультация гепатолога. Продолжение активной модификации факторов риска: снижение массы тела на 5-10% (уменьшает стеатоз), физическая активность, контроль сахарного диабета и дислипидемии.';
+            } else {
+                nfsRisk = 'Высокий риск фиброза (по NAFLD)';
+                nfsDesc = 'NAFLD Fibrosis Score выше 0.676 указывает на высокую вероятность наличия выраженного фиброза печени (F3-F4) у пациентов с неалкогольной жировой болезнью печени. Вероятность составляет более 60%. Это состояние требует активного наблюдения и лечения.';
+                nfsRecommendation = 'Срочная консультация гепатолога. Показана эластометрия печени (FibroScan) для подтверждения степени фиброза. При подтверждении фиброза F3-F4 — регулярное наблюдение каждые 6 месяцев, скрининг гепатоцеллюлярной карциномы (УЗИ печени каждые 6 месяцев, альфа-фетопротеин). Рассмотреть возможность участия в клинических исследованиях новых препаратов для лечения НАЖБП.';
+            }
+            
+            const resultHtml = `
+                <div class="result-card">
+                    <div class="result-score">FIB-4 = ${fib4.toFixed(2)}</div>
+                    <div class="result-interpretation ${fib4 >= 3.25 ? 'risk-high' : (fib4 >= 1.45 ? 'risk-moderate' : 'risk-low')}">${fib4Risk}</div>
+                    
+                    <div class="result-detail">
+                        <h4><i class="fas fa-chart-line"></i> Что означает FIB-4?</h4>
+                        <p>${fib4Desc}</p>
+                        <p style="margin-top: 12px;"><strong>📊 Формула расчёта:</strong> (возраст × АСТ) / (тромбоциты × √АЛТ) = (${age} × ${ast}) / (${platelets} × √${alt}) = ${fib4.toFixed(2)}</p>
+                    </div>
+                    
+                    <div class="result-detail">
+                        <h4><i class="fas fa-stethoscope"></i> Рекомендации по результату FIB-4</h4>
+                        <p>${fib4Recommendation}</p>
+                    </div>
+                    
+                    <div class="result-score" style="margin-top: 32px; font-size: 48px">NAFLD Score = ${nfs.toFixed(3)}</div>
+                    <div class="result-interpretation ${nfs >= 0.676 ? 'risk-high' : (nfs >= -1.455 ? 'risk-moderate' : 'risk-low')}">${nfsRisk}</div>
+                    
+                    <div class="result-detail">
+                        <h4><i class="fas fa-chart-line"></i> Что означает NAFLD Fibrosis Score?</h4>
+                        <p>${nfsDesc}</p>
+                        <p style="margin-top: 12px;"><strong>📊 Формула расчёта:</strong> -1.675 + 0.037×возраст + 0.094×ИМТ + 1.13×диабет + 0.99×АСТ/АЛТ - 0.013×тромбоциты - 0.66×альбумин</p>
+                    </div>
+                    
+                    <div class="result-detail">
+                        <h4><i class="fas fa-stethoscope"></i> Рекомендации по результату NAFLD Score</h4>
+                        <p>${nfsRecommendation}</p>
+                    </div>
+                    
+                    <div class="result-detail">
+                        <h4><i class="fas fa-list-check"></i> Общие рекомендации при НАЖБП и риске фиброза</h4>
+                        <p><strong>1. Снижение массы тела:</strong> Уменьшение веса на 7-10% от исходного приводит к значительному уменьшению стеатоза (жировой инфильтрации печени) и регрессу фиброза. Оптимальная скорость — 0.5-1 кг в неделю.<br>
+                        <strong>2. Диета:</strong> Средиземноморская диета (овощи, фрукты, цельнозерновые продукты, оливковое масло, рыба, орехи) с ограничением простых углеводов (сахар, сладкие напитки, выпечка) и насыщенных жиров.<br>
+                        <strong>3. Физическая активность:</strong> Не менее 150 минут умеренной физической активности в неделю (быстрая ходьба, плавание, велосипед).<br>
+                        <strong>4. Контроль сопутствующих заболеваний:</strong> Тщательный контроль сахарного диабета (целевой HbA1c <7.0%), артериальной гипертензии (<130/80 мм рт.ст.), дислипидемии (статины по показаниям).<br>
+                        <strong>5. Исключение гепатотоксичных препаратов:</strong> Избегать длительного приёма НПВС, парацетамола в высоких дозах, некоторых антибиотиков без необходимости.</p>
+                    </div>
+                </div>
+            `;
+            document.getElementById('resultContainer').innerHTML = resultHtml;
+            document.getElementById('resultContainer').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ==================== PESI / sPESI ====================
+        function renderPesi() {
+            return `
+                <div class="calc-container">
+                    <button class="back-btn" id="backBtn"><i class="fas fa-arrow-left"></i> Назад к шкалам</button>
+                    <div class="calc-header"><div class="calc-title">🫁 PESI / sPESI</div></div>
+                    <div class="calc-description"><strong>📖 О шкале:</strong> ${scales.find(s => s.id === 'pesi').fullDesc} sPESI (упрощённая версия) используется чаще в клинической практике для быстрой стратификации риска.</div>
+                    
+                    <div class="form-group"><label>Возраст (лет):</label><input type="number" id="age" min="18" max="120" value="65"></div>
+                    <div class="option-group"><div class="option-label">Пол:</div><div class="option-buttons"><div class="option-btn" data-gender="male">Мужской</div><div class="option-btn" data-gender="female">Женский</div></div><input type="hidden" id="gender" value="male"></div>
+                    <div class="option-group"><div class="option-label">Злокачественное новообразование (активное):</div><div class="option-buttons"><div class="option-btn" data-cancer="0">Нет</div><div class="option-btn" data-cancer="1">Да</div></div><input type="hidden" id="cancer" value="0"></div>
+                    <div class="option-group"><div class="option-label">Хроническая сердечная недостаточность:</div><div class="option-buttons"><div class="option-btn" data-chf="0">Нет</div><div class="option-btn" data-chf="1">Да</div></div><input type="hidden" id="chf" value="0"></div>
+                    <div class="option-group"><div class="option-label">Хроническая обструктивная болезнь лёгких:</div><div class="option-buttons"><div class="option-btn" data-copd="0">Нет</div><div class="option-btn" data-copd="1">Да</div></div><input type="hidden" id="copd" value="0"></div>
+                    <div class="form-group"><label>Частота пульса (уд/мин):</label><input type="number" id="hr" min="40" max="200" value="90"></div>
+                    <div class="form-group"><label>Систолическое АД (мм рт.ст.):</label><input type="number" id="sbp" min="70" max="220" value="120"></div>
+                    <div class="form-group"><label>Частота дыхания (в мин):</label><input type="number" id="rr" min="12" max="50" value="18"></div>
+                    <div class="form-group"><label>Температура (°C):</label><input type="number" id="temp" min="35" max="41" value="36.6" step="0.1"></div>
+                    <div class="option-group"><div class="option-label">Сатурация кислорода <90%:</div><div class="option-buttons"><div class="option-btn" data-spo2="0">Нет</div><div class="option-btn" data-spo2="1">Да</div></div><input type="hidden" id="spo2" value="0"></div>
+                    
+                    <button class="btn btn-primary" style="width:100%" id="calculateBtn">Рассчитать риск</button>
+                    <div id="resultContainer"></div>
+                </div>
+            `;
+        }
+        
+        function calculatePesiAndRender() {
+            const age = parseFloat(document.getElementById('age').value);
+            const gender = document.getElementById('gender').value;
+            const cancer = parseInt(document.getElementById('cancer').value);
+            const chf = parseInt(document.getElementById('chf').value);
+            const copd = parseInt(document.getElementById('copd').value);
+            const hr = parseFloat(document.getElementById('hr').value);
+            const sbp = parseFloat(document.getElementById('sbp').value);
+            const rr = parseFloat(document.getElementById('rr').value);
+            const temp = parseFloat(document.getElementById('temp').value);
+            const spo2 = parseInt(document.getElementById('spo2').value);
+            
+            // sPESI (упрощённая)
+            let spesiScore = 0;
+            if (age > 80) spesiScore++;
+            if (cancer) spesiScore++;
+            if (chf || copd) spesiScore++;
+            if (hr >= 110) spesiScore++;
+            if (sbp < 100) spesiScore++;
+            if (spo2) spesiScore++;
+            
+            // Полный PESI
+            let pesiScore = 0;
+            pesiScore += age;
+            if (gender === 'male') pesiScore += 10;
+            if (cancer) pesiScore += 30;
+            if (chf) pesiScore += 10;
+            if (copd) pesiScore += 10;
+            if (hr >= 110) pesiScore += 20;
+            if (sbp < 100) pesiScore += 30;
+            if (rr > 30) pesiScore += 20;
+            if (temp < 36) pesiScore += 20;
+            if (spo2) pesiScore += 20;
+            
+            let riskClass = '', mortality = '', detailedMortality = '', recommendation = '', location = '', additionalNotes = '';
+            
+            if (spesiScore === 0) {
+                riskClass = 'risk-low';
+                mortality = '30-дневная летальность <1%';
+                detailedMortality = 'Это очень низкий риск смерти в течение 30 дней после установления диагноза ТЭЛА. У пациентов с таким уровнем риска прогноз благоприятный при условии адекватной антикоагулянтной терапии.';
+                location = 'Амбулаторное лечение (при отсутствии других показаний к госпитализации)';
+                recommendation = 'Возможно амбулаторное ведение с назначением антикоагулянтов. Предпочтительны прямые пероральные антикоагулянты (НОАК: ривароксабан, апиксабан, дабигатран) или низкомолекулярные гепарины (эноксапарин, дальтепарин). Пациент должен быть обучен правилам приёма антикоагулянтов, признакам кровотечения и необходимости срочного обращения при их появлении. Первый контроль — через 24-48 часов (оценка клинического состояния, лабораторных показателей), затем через 7-14 дней.';
+                additionalNotes = 'Амбулаторное лечение возможно только при соблюдении следующих условий: отсутствие гемодинамической нестабильности, отсутствие активного кровотечения или высокого риска кровотечения, возможность регулярного приёма антикоагулянтов, наличие социальной поддержки, возможность быстрого обращения за медицинской помощью при ухудшении.';
+            } else if (spesiScore === 1) {
+                riskClass = 'risk-moderate';
+                mortality = '30-дневная летальность ~2-5%';
+                detailedMortality = 'Риск смерти в течение 30 дней умеренный. Такие пациенты требуют стационарного наблюдения для своевременного выявления возможного ухудшения состояния и коррекции терапии.';
+                location = 'Госпитализация в терапевтическое/кардиологическое отделение';
+                recommendation = 'Показана госпитализация в стационар. Назначение антикоагулянтов (НОАК или низкомолекулярные гепарины) под контролем врача. Мониторинг витальных функций (АД, ЧСС, ЧДД, сатурация) не реже 2 раз в сутки. Оценка необходимости дополнительной кислородотерапии (при сатурации <92%). Рассмотреть возможность проведения эхокардиографии для оценки функции правого желудочка и давления в лёгочной артерии.';
+                additionalNotes = 'При наличии одного фактора риска (spESI=1) решение о госпитализации принимается индивидуально с учётом общего состояния пациента, сопутствующих заболеваний и социальных факторов. При сохранении стабильности в течение 24-48 часов возможно сокращение сроков госпитализации с переходом на амбулаторное лечение.';
+            } else {
+                riskClass = 'risk-high';
+                mortality = '30-дневная летальность >10%';
+                detailedMortality = 'Риск смерти в течение 30 дней высокий (более 10%). Это пациенты с высокой вероятностью гемодинамической декомпенсации, требующие интенсивного наблюдения и возможного применения тромболитической терапии.';
+                location = 'Экстренная госпитализация в ОРИТ / кардиореанимацию';
+                recommendation = 'Экстренная госпитализация в отделение реанимации и интенсивной терапии. При наличии признаков гемодинамической нестабильности (систолическое АД <90 мм рт.ст., шок, остановка кровообращения) — рассмотреть системный тромболизис (алтеплаза) или эмболэктомию. Антикоагулянтная терапия (низкомолекулярные гепарины в лечебных дозах) должна быть начата немедленно. Интенсивный мониторинг витальных функций (почасовой контроль АД, ЧСС, ЧДД, сатурации, диуреза). Кислородотерапия для поддержания сатурации >92%. Вазопрессоры (норадреналин, добутамин) по показаниям при сохраняющейся гипотензии.';
+                additionalNotes = 'Пациенты с высоким риском требуют мультидисциплинарного подхода с участием кардиолога, реаниматолога, хирурга (для решения вопроса об эмболэктомии). При наличии противопоказаний к системному тромболизису (недавнее кровоизлияние, операция, травма) — рассмотреть катетер-направленный тромболизис или хирургическую эмболэктомию.';
+            }
+            
+            const pesiClass = pesiScore <= 65 ? 'I (очень низкий риск)' : pesiScore <= 85 ? 'II (низкий риск)' : pesiScore <= 105 ? 'III (умеренный риск)' : pesiScore <= 125 ? 'IV (высокий риск)' : 'V (очень высокий риск)';
+            const pesiMortality = pesiScore <= 65 ? '<1%' : pesiScore <= 85 ? '~1-2%' : pesiScore <= 105 ? '~3-5%' : pesiScore <= 125 ? '~10-15%' : '>20%';
+            
+            const resultHtml = `
+                <div class="result-card">
+                    <div class="result-score">sPESI = ${spesiScore} баллов</div>
+                    <div class="result-interpretation ${riskClass}">${spesiScore === 0 ? 'Низкий риск' : (spesiScore === 1 ? 'Умеренный риск' : 'Высокий риск')}</div>
+                    
+                    <div class="result-detail">
+                        <h4><i class="fas fa-chart-line"></i> Что означает этот результат?</h4>
+                        <p><strong>📊 30-дневная летальность:</strong> ${mortality}<br>${detailedMortality}</p>
+                        <p style="margin-top: 12px;"><strong>🏥 Рекомендованное место лечения:</strong> ${location}</p>
+                    </div>
+                    
+                    <div class="result-detail">
+                        <h4><i class="fas fa-capsules"></i> Тактика ведения и рекомендации</h4>
+                        <p>${recommendation}</p>
+                        ${additionalNotes ? `<p style="margin-top: 12px;"><strong>📌 Дополнительные указания:</strong> ${additionalNotes}</p>` : ''}
+                    </div>
+                    
+                    <div class="result-detail">
+                        <h4><i class="fas fa-chart-simple"></i> Полный PESI (для референса)</h4>
+                        <p><strong>Сумма баллов:</strong> ${pesiScore}<br><strong>Класс риска:</strong> ${pesiClass}<br><strong>Ожидаемая летальность:</strong> ${pesiMortality}<br><br>Полный PESI используется реже в связи с громоздкостью расчёта, но даёт более точную стратификацию риска для научных исследований и сложных клинических случаев.</p>
+                    </div>
+                    
+                    <div class="result-detail">
+                        <h4><i class="fas fa-triangle-exclamation"></i> Абсолютные показания к госпитализации</h4>
+                        <p>• sPESI ≥1 (наличие любого фактора риска)<br>• Гемодинамическая нестабильность (систолическое АД <90 мм рт.ст., тахикардия >120, шок)<br>• Сатурация кислорода <90% на воздухе<br>• Высокий риск кровотечений (активное кровотечение, тромбоцитопения <50×10⁹/л, недавнее кровоизлияние в ЦНС)<br>• Невозможность амбулаторного приёма антикоагулянтов (рвота, нарушение глотания, отсутствие социальной поддержки)<br>• Беременность</p>
+                    </div>
+                </div>
+            `;
+            document.getElementById('resultContainer').innerHTML = resultHtml;
+            document.getElementById('resultContainer').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ==================== CKD-EPI ====================
+        function renderCkdepi() {
+            return `
+                <div class="calc-container">
+                    <button class="back-btn" id="backBtn"><i class="fas fa-arrow-left"></i> Назад к шкалам</button>
+                    <div class="calc-header"><div class="calc-title">🩺 CKD-EPI</div></div>
+                    <div class="calc-description"><strong>📖 О шкале:</strong> ${scales.find(s => s.id === 'ckdepi').fullDesc} СКФ — это объём крови, который очищается почками за 1 минуту. Нормальное значение — >90 мл/мин/1.73м².</div>
+                    <div class="option-group"><div class="option-label">Пол:</div><div class="option-buttons"><div class="option-btn" data-gender="female">Женский</div><div class="option-btn" data-gender="male">Мужской</div></div><input type="hidden" id="gender" value="female"></div>
+                    <div class="form-group"><label>Возраст (лет):</label><input type="number" id="age" min="18" max="120" value="55"></div>
+                    <div class="form-group"><label>Креатинин (мкмоль/л):</label><input type="number" id="creatinine" min="30" max="800" value="80"></div>
+                    <button class="btn btn-primary" style="width:100%" id="calculateBtn">Рассчитать СКФ</button>
+                    <div id="resultContainer"></div>
+                </div>
+            `;
+        }
+        
+        function calculateCkdepiAndRender() {
+            const gender = document.getElementById('gender').value;
+            const age = parseInt(document.getElementById('age').value);
+            const cr = parseFloat(document.getElementById('creatinine').value);
+            const crMgDl = cr / 88.4;
+            let gfr = 0;
+            if (gender === 'female') {
+                if (crMgDl <= 0.7) gfr = 144 * Math.pow(crMgDl / 0.7, -0.329) * Math.pow(0.993, age);
+                else gfr = 144 * Math.pow(crMgDl / 0.7, -1.209) * Math.pow(0.993, age);
+            } else {
+                if (crMgDl <= 0.9) gfr = 141 * Math.pow(crMgDl / 0.9, -0.411) * Math.pow(0.993, age);
+                else gfr = 141 * Math.pow(crMgDl / 0.9, -1.209) * Math.pow(0.993, age);
+            }
+            gfr = Math.round(gfr);
+            
+            let stage = '', description = '', recommendation = '', drugAdjustment = '', monitoring = '', riskClass = '';
+            
+            if (gfr >= 90) {
+                stage = 'CKD 1 — нормальная или повышенная СКФ';
+                description = 'СКФ >90 мл/мин/1.73м². Функция почек сохранена. Это нормальный показатель для здоровых людей. Однако у пациентов с сахарным диабетом, артериальной гипертензией или другими факторами риска хроническая болезнь почек может диагностироваться при наличии альбуминурии (выделения белка с мочой) даже при нормальной СКФ.';
+                recommendation = 'При отсутствии альбуминурии (соотношение альбумин/креатинин мочи <30 мг/г) — ХБП не диагностируется. При наличии альбуминурии (>30 мг/г) — ХБП 1 стадии. Рекомендуется: контроль артериального давления (цель <130/80 мм рт.ст.), исключение длительного приёма нестероидных противовоспалительных препаратов (НПВС), которые могут повредить почки, отказ от курения.';
+                drugAdjustment = 'Коррекция доз препаратов обычно не требуется, но следует соблюдать осторожность при назначении нефротоксичных лекарств (аминогликозиды, амфотерицин B, ванкомицин, йодсодержащие контрастные вещества).';
+                monitoring = 'Ежегодный контроль СКФ и альбуминурии (соотношение альбумин/креатинин в утренней порции мочи). При наличии факторов риска (диабет, гипертензия) — контроль каждые 6-12 месяцев.';
+                riskClass = 'risk-low';
+            } else if (gfr >= 60) {
+                stage = 'CKD 2 — незначительное снижение СКФ';
+                description = 'СКФ 60-89 мл/мин/1.73м². Небольшое снижение функции почек. Само по себе такое снижение не всегда указывает на заболевание почек — оно может быть возрастным (после 60 лет СКФ физиологически снижается). Диагноз ХБП 2 стадии устанавливается при наличии признаков поражения почек (альбуминурия, изменения на УЗИ, патологические изменения мочи).';
+                recommendation = 'Контроль артериального давления (<130/80 мм рт.ст.). Ограничение поваренной соли (менее 5 г/сут). Отказ от НПВС. При наличии альбуминурии (>30 мг/г) — рассмотреть назначение ингибиторов ангиотензинпревращающего фермента (иАПФ) или блокаторов рецепторов ангиотензина (БРА), которые защищают почки независимо от уровня АД.';
+                drugAdjustment = 'С осторожностью назначать НПВС, аминогликозиды, ванкомицин, йодсодержащие контрастные вещества. При необходимости их применения — обеспечить адекватную гидратацию и контроль СКФ до и после введения.';
+                monitoring = 'Контроль СКФ и альбуминурии каждые 6-12 месяцев. При наличии сахарного диабета — контроль каждые 6 месяцев.';
+                riskClass = 'risk-low';
+            } else if (gfr >= 45) {
+                stage = 'CKD 3a — умеренное снижение СКФ';
+                description = 'СКФ 45-59 мл/мин/1.73м². Умеренное снижение функции почек, которое уже имеет клиническое значение. На этой стадии возрастает риск сердечно-сосудистых осложнений, анемии, нарушений минерального обмена.';
+                recommendation = 'Консультация нефролога. Контроль артериального давления (<130/80 мм рт.ст.). Ингибиторы АПФ или БРА как препараты первой линии для защиты почек, даже при нормальном АД. Контроль калия сыворотки (риск гиперкалиемии), фосфатов, паратгормона (ПТГ). Коррекция анемии (контроль гемоглобина, ферритина, насыщения трансферрина).';
+                drugAdjustment = 'Значительная коррекция доз препаратов, выводящихся почками. Метформин при сахарном диабете может продолжаться, но с осторожностью (риск лактатацидоза). НПВС противопоказаны. Дозы антикоагулянтов (НОАК) требуют коррекции в зависимости от конкретного препарата и СКФ.';
+                monitoring = 'Контроль СКФ, калия, фосфатов, альбуминурии, гемоглобина, ПТГ каждые 6 месяцев. При нестабильном течении — чаще.';
+                riskClass = 'risk-moderate';
+            } else if (gfr >= 30) {
+                stage = 'CKD 3b — выраженное снижение СКФ';
+                description = 'СКФ 30-44 мл/мин/1.73м². Выраженное снижение функции почек. На этой стадии значительно возрастает риск прогрессирования ХБП, сердечно-сосудистых событий, анемии, гиперкалиемии, метаболического ацидоза.';
+                recommendation = 'Обязательная консультация нефролога. Активная нефропротективная терапия (иАПФ/БРА в максимально переносимых дозах). Контроль анемии (целевой гемоглобин >110 г/л, при необходимости — эритропоэз-стимулирующие агенты и препараты железа). Коррекция фосфорно-кальциевого обмена (ограничение фосфатов в диете, при необходимости — фосфат-биндеры, активный витамин D). Ограничение белка в диете до 0.6-0.8 г/кг массы тела в сутки.';
+                drugAdjustment = 'Метформин противопоказан при СКФ <30 мл/мин/1.73м². НПВС абсолютно противопоказаны. Антикоагулянты — с осторожностью, предпочтительны НОАК с коррекцией дозы (апиксабан, ривароксабан в сниженных дозах). Многие антибиотики требуют коррекции доз.';
+                monitoring = 'Контроль СКФ, электролитов (калий, натрий, хлор), гемоглобина, ферритина, ПТГ, фосфатов, альбуминурии каждые 3-6 месяцев. Контроль массы тела, АД ежедневно (дневник).';
+                riskClass = 'risk-high';
+            } else if (gfr >= 15) {
+                stage = 'CKD 4 — тяжёлое снижение СКФ';
+                description = 'СКФ 15-29 мл/мин/1.73м². Тяжёлая хроническая болезнь почек. На этой стадии требуется подготовка к заместительной почечной терапии (диализ или трансплантация). Пациент должен быть проинформирован о методах лечения и выборе доступа для диализа.';
+                recommendation = 'Подготовка к заместительной почечной терапии. Консультация нефролога срочно (в течение 1-2 недель). Информирование пациента о методах диализа (гемодиализ, перитонеальный диализ) и возможности трансплантации. Создание артериовенозной фистулы за 6-12 месяцев до предполагаемого начала диализа. Коррекция анемии (эритропоэтин, препараты железа). Контроль калия (избегать гиперкалиемии), фосфатов (диета, фосфат-биндеры), метаболического ацидоза (бикарбонат натрия).';
+                drugAdjustment = 'Многие препараты противопоказаны или требуют значительной коррекции доз. Избегать метформина, НПВС, аминогликозидов, йодсодержащих контрастных веществ. Дозы антикоагулянтов должны быть тщательно подобраны с учётом риска кровотечений.';
+                monitoring = 'Контроль СКФ, электролитов, гемоглобина, ПТГ, фосфатов, альбуминурии, газов крови (при подозрении на ацидоз) каждые 1-3 месяца. Ежемесячный контроль веса, АД, диуреза.';
+                riskClass = 'risk-high';
+            } else {
+                stage = 'CKD 5 — терминальная стадия ХБП';
+                description = 'СКФ <15 мл/мин/1.73м². Терминальная почечная недостаточность. Функция почек критически снижена, требуется заместительная почечная терапия. Без лечения развивается уремия, которая приводит к летальному исходу.';
+                recommendation = 'Немедленное начало заместительной почечной терапии (диализ) при наличии уремических симптомов (тошнота, рвота, анорексия, слабость, перикардит, энцефалопатия) или лабораторных признаков (гиперкалиемия >6.5 ммоль/л, ацидоз pH <7.2, гипергидратация с отёком лёгких). Срочная консультация нефролога (в течение 24 часов). Госпитализация при декомпенсации. Пациент должен быть переведён на программный гемодиализ или перитонеальный диализ.';
+                drugAdjustment = 'Все дозы препаратов требуют коррекции. Многие препараты противопоказаны. Консультация клинического фармаколога. Антикоагулянты — только после консультации нефролога, с учётом риска кровотечений и типа диализа.';
+                monitoring = 'Ежедневный контроль при декомпенсации. Регулярный диализ (обычно 3 раза в неделю). Контроль лабораторных показателей перед каждым сеансом диализа.';
+                riskClass = 'risk-high';
+            }
+            
+            const resultHtml = `
+                <div class="result-card">
+                    <div class="result-score">${gfr} мл/мин/1.73м²</div>
+                    <div class="result-interpretation ${riskClass}">${stage}</div>
+                    
+                    <div class="result-detail">
+                        <h4><i class="fas fa-chart-line"></i> Что означает этот результат?</h4>
+                        <p>${description}</p>
+                        <p style="margin-top: 12px;"><strong>📊 Формула расчёта:</strong> CKD-EPI 2021 (без учёта расы) — современный стандарт для оценки СКФ. Значение нормализовано к площади поверхности тела 1.73 м².</p>
+                    </div>
+                    
+                    <div class="result-detail">
+                        <h4><i class="fas fa-list-check"></i> Рекомендации по ведению</h4>
+                        <p>${recommendation}</p>
+                    </div>
+                    
+                    <div class="result-detail">
+                        <h4><i class="fas fa-capsules"></i> Коррекция доз лекарственных препаратов</h4>
+                        <p>${drugAdjustment}</p>
+                    </div>
+                    
+                    <div class="result-detail">
+                        <h4><i class="fas fa-calendar-check"></i> План наблюдения</h4>
+                        <p>${monitoring}</p>
+                    </div>
+                    
+                    <div class="result-detail">
+                        <h4><i class="fas fa-heartbeat"></i> Факторы, влияющие на прогрессирование ХБП</h4>
+                        <p>• <strong>Артериальная гипертензия:</strong> целевой уровень АД <130/80 мм рт.ст.<br>
+                        • <strong>Протеинурия/альбуминурия:</strong> снижение протеинурии замедляет прогрессирование ХБП. ИАПФ/БРА — препараты выбора.<br>
+                        • <strong>Сахарный диабет:</strong> целевой HbA1c <7.0% (индивидуализировано).<br>
+                        • <strong>Диета:</strong> ограничение белка (0.6-0.8 г/кг/сут) при СКФ <30, ограничение фосфатов, калия, натрия.<br>
+                        • <strong>Избегать:</strong> НПВС, йодсодержащих контрастных веществ, обезвоживания.</p>
+                    </div>
+                </div>
+            `;
+            document.getElementById('resultContainer').innerHTML = resultHtml;
+            document.getElementById('resultContainer').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ==================== HEART ====================
+        function renderHeart() {
+            return `
+                <div class="calc-container">
+                    <button class="back-btn" id="backBtn"><i class="fas fa-arrow-left"></i> Назад к шкалам</button>
+                    <div class="calc-header"><div class="calc-title">💓 HEART</div></div>
+                    <div class="calc-description"><strong>📖 О шкале:</strong> ${scales.find(s => s.id === 'heart').fullDesc} Шкала широко используется в отделениях неотложной помощи для принятия решений о госпитализации пациентов с болью в груди.</div>
+                    <div class="option-group"><div class="option-label">Анамнез (характер боли):</div><div class="option-buttons"><div class="option-btn" data-history="0">Незначительные симптомы (безболезненные, рефлюкс)</div><div class="option-btn" data-history="1">Умеренные симптомы (атипичная стенокардия)</div><div class="option-btn" data-history="2">Высокоспецифичные симптомы (типичная стенокардия)</div></div><input type="hidden" id="history" value="0"></div>
+                    <div class="option-group"><div class="option-label">ЭКГ:</div><div class="option-buttons"><div class="option-btn" data-ecg="0">Нормальная</div><div class="option-btn" data-ecg="1">Неспецифические изменения (изменения ST-T неясного генеза)</div><div class="option-btn" data-ecg="2">Значимые изменения (депрессия ST ≥0.5 мм, инверсия T)</div></div><input type="hidden" id="ecg" value="0"></div>
+                    <div class="option-group"><div class="option-label">Возраст:</div><div class="option-buttons"><div class="option-btn" data-age="0"><45 лет</div><div class="option-btn" data-age="1">45-65 лет</div><div class="option-btn" data-age="2">≥65 лет</div></div><input type="hidden" id="age" value="0"></div>
+                    <div class="option-group"><div class="option-label">Факторы риска (гипертония, диабет, курение, дислипидемия, ожирение, семейный анамнез):</div><div class="option-buttons"><div class="option-btn" data-risk="0">Нет</div><div class="option-btn" data-risk="1">1-2 фактора</div><div class="option-btn" data-risk="2">≥3 факторов или атеротромбоз в анамнезе</div></div><input type="hidden" id="risk" value="0"></div>
+                    <div class="option-group"><div class="option-label">Тропонин (высокочувствительный):</div><div class="option-buttons"><div class="option-btn" data-troponin="0">Нормальный (≤99-го перцентиля)</div><div class="option-btn" data-troponin="1">Повышен (1-3× выше нормы)</div><div class="option-btn" data-troponin="2">Значительно повышен (>3× выше нормы)</div></div><input type="hidden" id="troponin" value="0"></div>
+                    <button class="btn btn-primary" style="width:100%" id="calculateBtn">Рассчитать риск</button>
+                    <div id="resultContainer"></div>
+                </div>
+            `;
+        }
+        
+        function calculateHeartAndRender() {
+            let score = 0;
+            score += parseInt(document.getElementById('history').value);
+            score += parseInt(document.getElementById('ecg').value);
+            score += parseInt(document.getElementById('age').value);
+            score += parseInt(document.getElementById('risk').value);
+            score += parseInt(document.getElementById('troponin').value);
+            
+            let risk = '', maceRisk = '', recommendation = '', riskClass = '', additionalMeasures = '';
+            
+            if (score <= 3) {
+                risk = 'Низкий риск';
+                maceRisk = '<2% в течение 6 недель';
+                recommendation = 'Пациент может быть выписан на амбулаторное наблюдение. Рекомендуется: наблюдение врача в течение 72 часов после выписки, проведение нагрузочного теста (велоэргометрия, тредмил, ЧПЭС) или КТ-коронарографии в амбулаторных условиях в ближайшие 1-2 недели. Назначение ацетилсалициловой кислоты 75-150 мг/сут и статинов (аторвастатин 20-40 мг/сут) для первичной или вторичной профилактики. Обучение пациента: при возобновлении боли в груди, особенно сопровождающейся одышкой, потливостью, тошнотой — немедленное обращение за медицинской помощью.';
+                additionalMeasures = 'Контроль артериального давления, липидного профиля. Рекомендации по модификации образа жизни: отказ от курения, средиземноморская диета, физическая активность.';
+                riskClass = 'risk-low';
+            } else if (score <= 6) {
+                risk = 'Умеренный риск';
+                maceRisk = '~12-17% в течение 6 недель';
+                recommendation = 'Показана госпитализация в стационар (отделение неотложной кардиологии или кардиологическое отделение). Тактика: динамическое наблюдение с повторным определением высокочувствительного тропонина через 3 и 6 часов. Назначение ацетилсалициловой кислоты (150-300 мг нагрузочная доза, затем 75-100 мг/сут), клопидогреля (300 мг нагрузочная доза, затем 75 мг/сут) или тикагрелора, антикоагулянтов (эноксапарин, фондапаринукс) в зависимости от риска и предполагаемой стратегии. Проведение стресс-теста (при отсутствии изменений на ЭКГ и отрицательной динамике тропонина) или коронароангиографии (при сохраняющейся боли, динамике тропонина, изменениях ЭКГ).';
+                additionalMeasures = 'Мониторинг ЭКГ в течение 24-48 часов. Контроль артериального давления. При высоком риске по шкале GRACE (>140) — рассмотреть раннюю инвазивную стратегию (коронароангиография в течение 24 часов).';
+                riskClass = 'risk-moderate';
+            } else {
+                risk = 'Высокий риск';
+                maceRisk = '>50% в течение 6 недель';
+                recommendation = 'Экстренная госпитализация в отделение реанимации и интенсивной терапии (ОРИТ) или кардиореанимацию. Инвазивная стратегия: коронароангиография в ближайшие 2-24 часа (в зависимости от стабильности гемодинамики). Интенсивная антитромботическая терапия: двойная антитромбоцитарная терапия (аспирин + тикагрелор/клопидогрель) + антикоагулянты (фондапаринукс, эноксапарин, нефракционированный гепарин). При сохраняющейся боли — внутривенное введение нитроглицерина, морфина. Кислородотерапия при сатурации <92%. Подготовка к чрескожному коронарному вмешательству (стентированию) или аортокоронарному шунтированию по результатам коронароангиографии.';
+                additionalMeasures = 'Непрерывный мониторинг ЭКГ, артериального давления, сатурации. Контроль тропонина каждые 3-6 часов. Оценка функции почек (креатинин, СКФ) для выбора контрастного вещества и доз антикоагулянтов. Консультация кардиолога и кардиохирурга.';
+                riskClass = 'risk-high';
+            }
+            
+            const resultHtml = `
+                <div class="result-card">
+                    <div class="result-score">${score} баллов</div>
+                    <div class="result-interpretation ${riskClass}">HEART = ${score} — ${risk}</div>
+                    
+                    <div class="result-detail">
+                        <h4><i class="fas fa-chart-line"></i> Что означает этот результат?</h4>
+                        <p><strong>Риск MACE (смерть, инфаркт миокарда, необходимость экстренной реваскуляризации):</strong> ${maceRisk}</p>
+                        <p style="margin-top: 12px;">HEART-шкала оценивает 6-недельный риск развития осложнений у пациентов, обратившихся с болью в груди. Низкий риск (<3 баллов) позволяет безопасно выписать пациента для амбулаторного дообследования. Высокий риск (≥7 баллов) требует экстренной инвазивной стратегии.</p>
+                    </div>
+                    
+                    <div class="result-detail">
+                        <h4><i class="fas fa-hospital-user"></i> Тактика ведения и рекомендации</h4>
+                        <p>${recommendation}</p>
+                        ${additionalMeasures ? `<p style="margin-top: 12px;"><strong>📌 Дополнительные мероприятия:</strong> ${additionalMeasures}</p>` : ''}
+                    </div>
+                    
+                    <div class="result-detail">
+                        <h4><i class="fas fa-chart-simple"></i> Детальный разбор компонентов шкалы</h4>
+                        <p><strong>Анамнез:</strong> ${['незначительные симптомы (0 баллов) — боль не связана с нагрузкой, возможно, гастроэзофагеальный рефлюкс, костно-мышечная патология', 'умеренные симптомы (1 балл) — атипичная стенокардия, боль связана с нагрузкой, но имеет нетипичные характеристики', 'высокоспецифичные симптомы (2 балла) — типичная стенокардия, боль за грудиной, возникающая при нагрузке, проходящая в покое, с иррадиацией'][parseInt(document.getElementById('history').value)]}<br>
+                        <strong>ЭКГ:</strong> ${['нормальная (0 баллов) — нет ишемических изменений', 'неспецифические изменения (1 балл) — изменения ST-T неясного генеза, могут быть при гипертрофии миокарда, нарушениях электролитов', 'значимые изменения (2 балла) — депрессия ST ≥0.5 мм, инверсия T, элевация ST (неотложная ситуация!)'][parseInt(document.getElementById('ecg').value)]}<br>
+                        <strong>Возраст:</strong> ${['<45 лет (0 баллов) — молодой возраст', '45-65 лет (1 балл) — средний возраст', '≥65 лет (2 балла) — пожилой возраст'][parseInt(document.getElementById('age').value)]}<br>
+                        <strong>Факторы риска:</strong> ${['нет (0 баллов)', '1-2 фактора (1 балл)', '≥3 факторов или атеротромбоз в анамнезе (2 балла)'][parseInt(document.getElementById('risk').value)]}<br>
+                        <strong>Тропонин:</strong> ${['нормальный (0 баллов) — отсутствие некроза миокарда', 'повышен 1-3× (1 балл) — возможное микронекротическое повреждение', 'значительно повышен >3× (2 балла) — высоковероятный инфаркт миокарда'][parseInt(document.getElementById('troponin').value)]}</p>
+                    </div>
+                </div>
+            `;
+            document.getElementById('resultContainer').innerHTML = resultHtml;
+            document.getElementById('resultContainer').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function initOptionButtons(container) {
+            container.querySelectorAll('.option-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const group = btn.parentElement;
+                    const inputId = group.nextElementSibling?.id;
+                    if (inputId) {
+                        const input = document.getElementById(inputId);
+                        if (input) input.value = btn.dataset[Object.keys(btn.dataset)[0]];
+                    }
+                    group.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+                    btn.classList.add('selected');
+                });
+                if (btn.classList.contains('selected')) return;
+                if (btn.dataset[Object.keys(btn.dataset)[0]] === '0') btn.classList.add('selected');
+            });
+        }
+
+        function showCalculator(id) {
+            currentScale = id;
+            const app = document.getElementById('app');
+            let renderFunc, calculateFunc;
+            switch(id) {
+                case 'score2': renderFunc = renderScore2; calculateFunc = calculateScore2AndRender; break;
+                case 'fib4': renderFunc = renderFib4; calculateFunc = calculateFib4AndRender; break;
+                case 'pesi': renderFunc = renderPesi; calculateFunc = calculatePesiAndRender; break;
+                case 'ckdepi': renderFunc = renderCkdepi; calculateFunc = calculateCkdepiAndRender; break;
+                case 'heart': renderFunc = renderHeart; calculateFunc = calculateHeartAndRender; break;
+                default: return;
+            }
+            
+            app.innerHTML = renderFunc();
+            const container = document.querySelector('.calc-container');
+            if (container) initOptionButtons(container);
+            
+            document.getElementById('backBtn').addEventListener('click', () => renderHome());
+            document.getElementById('calculateBtn').addEventListener('click', calculateFunc);
+            
+            const socialHtml = `
+                <div class="social-section">
+                    <div class="social-title"><i class="fas fa-share-alt"></i> Мои профессиональные страницы</div>
+                    <div class="social-links">
+                        <a href="https://vk.com/st.morbi" target="_blank" class="social-link"><i class="fab fa-vk"></i> ВКонтакте</a>
+                        <a href="https://t.me/statusmorbi" target="_blank" class="social-link"><i class="fab fa-telegram"></i> Telegram-канал</a>
+                        <a href="https://www.instagram.com/status.morbi?igsh=ZWF0cWl0a3hncXgy" target="_blank" class="social-link"><i class="fab fa-instagram"></i> Instagram*</a>
+                    </div>
+                    <div class="footnote">* Meta Platforms Inc. признана экстремистской организацией и запрещена на территории РФ</div>
+                    <a href="https://t.me/dr_andryushin" target="_blank" class="telegram-direct"><i class="fab fa-telegram"></i> Связаться со мной: @dr_andryushin</a>
+                </div>
+            `;
+            if (container && !document.querySelector('.social-section')) {
+                container.insertAdjacentHTML('beforeend', socialHtml);
+            }
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        renderHome();
+    </script>
+</body>
+</html>
